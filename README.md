@@ -19,3 +19,12 @@ Create a local `.env` file from `.env.example` if you need custom settings or em
 ```
 
 Open `http://127.0.0.1:8000/`.
+
+## Deploy on Render
+
+This repository includes `render.yaml` and `build.sh` for Render deployment.
+
+1. Push the repository to GitHub.
+2. In Render, create a new Blueprint Instance from this repository.
+3. Render will create the web service and PostgreSQL database.
+4. After deployment, open the generated `.onrender.com` URL.

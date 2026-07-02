@@ -1,0 +1,22 @@
+databases:
+  - name: blog-application-db
+    plan: free
+    databaseName: blog_application
+    user: blog_application
+
+services:
+  - type: web
+    name: blog-application
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: python -m gunicorn blog.asgi:application -k uvicorn.workers.UvicornWorker
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: blog-application-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 4
