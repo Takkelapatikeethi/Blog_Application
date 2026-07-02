@@ -1,4 +1,4 @@
-# Blog Application
+# Blog_Application
 
 Django blog application with user registration, login, blog posting, comments, likes, dislikes, and search.
 
